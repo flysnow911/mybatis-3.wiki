@@ -7,7 +7,8 @@
 >line40: private final ThreadLocal<SqlSession> localSqlSession = new ThreadLocal<>();  
 >line42: private SqlSessionManager(SqlSessionFactory sqlSessionFactory )
 >看到这两行就秒懂了，首先SqlSessionManager是单例的，其次他利用threadLocal来管sqlSession。  
->但是，SqlSessionManager.java已经被废弃。现在生产sqlSession的类是DefaultSessionFactory生产defaultSession，但并不是线程安全的。所以，原生的Mybatis是不能提供线程安全的sqlsession的，只能自己动手。  
+>但是，SqlSessionManager.java已经被废弃。现在生产sqlSession的类是DefaultSessionFactory生产defaultSession，但并不是线程安全
+>的。所以，原生的Mybatis是不能提供线程安全的sqlsession的，只能自己动手。  
 
 ### 我们平时coding，并没有刻意去维护session的线程安全，是怎么回事呢？
 >因为我们有spring-mybatis.jar的SqlSessionTemplate。
