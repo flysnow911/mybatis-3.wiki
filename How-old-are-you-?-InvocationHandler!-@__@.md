@@ -24,10 +24,23 @@ line:183,就是具体解析plugins
     }  
 
 生成注册的interceptor实例，加入confgiuration的intercetorChain中。 这就完成了自定义插件的注册和实例化。
+在intercetorChain中，生成所有这些动态代理的实例：
+`
+
+    public class InterceptorChain {
+      private final List<Interceptor> interceptors = new ArrayList<>();
+      public Object pluginAll(Object target) {
+        for (Interceptor interceptor : interceptors) {
+          target = interceptor.plugin(target);
+        }
+        return target;
+      }`   
+注意上面的方法中，熟悉的**责任链**，interceptor.plugin(target);是给target生成一个代理，循环的调用interceptor.plugin()的话，就是给target生成多个动态代理代理！如果我们创建两个plugin,就是给target创建两层的代理，也就是拦截了两层！ 
+
 
 再看下自定义插件覆写的几个方法：
 
-	Object intercept(Invocation invocation)  //这里面写插件具体要干啥，比如“收个保护				费”，“打印个sql”。    
+	Object intercept(Invocation invocation)  //这里面写插件具体要干啥，比如“收个保护费”，“打印个sql”。    
 	Object plugin(Object target);     // 这里面写的是何时触发intercept，这是核心！    
 	void setProperties(Properteis p)  // 这个把配置的properties设置到插件实例中。
 先来分析下plugin方法，一般的实现如下： 
